@@ -1,0 +1,17 @@
+# Pipeline outputs
+results/
+*.bam
+*.bai
+*.fasta.fai
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Snakemake
+.snakemake/
+
+# OS/editor
+.DS_Store
+*.swp

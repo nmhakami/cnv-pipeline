@@ -1,0 +1,13 @@
+name: cnv-pipeline
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - snakemake-minimal>=8
+  - pysam>=0.22
+  - pandas>=2.0
+  - numpy>=1.24
+  - statsmodels>=0.14
+  - ruptures>=1.1
+  - matplotlib>=3.7

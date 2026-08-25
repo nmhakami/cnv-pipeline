@@ -1,0 +1,29 @@
+# Configuration for the CNV pipeline.
+# Override with `snakemake --configfile my_config.yaml` or `--config key=value`.
+
+reference_fasta: "path/to/reference.fasta"
+
+# One BAM per sample. Each must be coordinate-sorted and indexed (.bai).
+samples:
+  sample1: "path/to/sample1.bam"
+  sample2: "path/to/sample2.bam"
+
+output_dir: "results"
+
+bin_size: 50000           # bp per bin; coarser (50-100kb) for shallow/single-cell data, finer (5-20kb) for higher depth
+min_contig_length: 0      # drop contigs shorter than this (e.g. to skip unplaced scaffolds)
+min_mapq: 20               # minimum mapping quality to count a read
+
+gc_correction_frac: 0.05  # LOWESS smoothing fraction for GC correction
+
+segmentation:
+  penalty: 2.0              # PELT penalty; higher = fewer/larger segments
+  min_size: 3                # minimum bins per segment
+
+calling:
+  baseline_cn: 2            # assumed baseline copy number (2 = diploid)
+  min_ploidy: 1.5
+  max_ploidy: 6.0
+  ploidy_tolerance: 0.15    # parsimony tolerance when picking among near-equally-good scale factors
+  gain_threshold: 0.2       # log2(estimated_CN / baseline) cutoff for GAIN
+  loss_threshold: -0.2      # log2(estimated_CN / baseline) cutoff for LOSS
